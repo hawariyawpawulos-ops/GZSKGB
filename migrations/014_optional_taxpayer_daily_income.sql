@@ -1,0 +1,3 @@
+ALTER TABLE taxpayers
+  ALTER COLUMN daily_income DROP NOT NULL,
+  ALTER COLUMN daily_income DROP DEFAULT;

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South Ethiopia Gofa Zone Sawla City Administration Mehal Ketema Kebele Tax Center</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <span id="clock">…</span>
+  <span><select id="lang" aria-label="Language"><option value="en">English</option><option value="am">Amharic</option></select><button id="theme">🌙 Theme</button></span>
+</div></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#home"><img class="logo-image" src="assets/images/logo.jpg" alt=""><div><span>South Ethiopia Gofa Zone</span><small>Sawla City Administration · Mehal Ketema Kebele Tax Center</small></div></a>
+  <button class="menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav>
+    <a href="#home" data-i="home">Home</a>
+    <a href="#services" data-i="services">Services</a>
+    <a href="#news" data-i="news">News</a>
+    <a href="#laws" data-i="laws">Tax Laws</a>
+    <div class="dd"><span data-i="sectors">Sectors ▾</span><div><a href="#laws">Income Tax</a><a href="#laws">VAT &amp; Turnover Tax</a><a href="#laws">Land &amp; Property</a></div></div>
+    <a href="#about" data-i="about">About</a>
+    <a href="#contact" data-i="contact">Contact</a>
+    <button class="btn" id="taxpayerLoginButton" type="button">I'm taxpayer</button>
+    <button class="btn" id="loginButton" data-i="login">Login</button>
+  </nav>
+</div></header>
+
+<main id="adminDashboard" class="admin-dashboard" hidden>
+  <div class="wrap">
+    <div class="admin-heading">
+      <div class="admin-heading-start">
+        <details class="dashboard-menu">
+          <summary class="dashboard-menu-trigger" aria-label="Open dashboard menu" title="Dashboard activities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+          <div class="dashboard-menu-panel">
+            <div class="dashboard-menu-identity"><img src="assets/images/logo.jpg" alt="Organization logo"><strong data-dashboard-menu-name></strong></div>
+            <nav class="dashboard-menu-items" data-dashboard-menu-items aria-label="Role-based activities">
+                <button type="button" data-menu-overview>Overview</button>
+              <button type="button" data-menu-target="adminAccountDistribution">Account distribution</button>
+              <button type="button" data-menu-target="adminActivityTrend">7-day activity</button>
+              <button type="button" data-menu-target="adminAccountsPanel">System accounts</button>
+              <button type="button" data-menu-target="adminActivityPanel">Account activity</button>
+            </nav>
+          </div>
+        </details>
+        <div><h1>System administrator dashboard</h1><p class="sub">System accounts, operational analytics and technical controls.</p></div>
+      </div>
+      <div class="admin-heading-actions">
+        <details class="profile-menu">
+          <summary class="profile-menu-trigger" aria-label="Open profile menu" title="Profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg>
+          </summary>
+          <div class="profile-menu-panel">
+            <div class="profile-menu-identity"><img class="profile-menu-photo" data-profile-photo alt="" hidden><div class="profile-menu-details"><strong data-profile-name></strong><span data-profile-role></span></div></div>
+            <button class="profile-menu-action" id="adminChangePassword" type="button">Change password</button>
+            <button class="profile-menu-action profile-menu-logout" id="adminLogout" type="button">Log out</button>
+          </div>
+        </details>
+      </div>
+    </div>
+    <button class="dashboard-overview-back" type="button" data-dashboard-back hidden>Back to overview</button>
+    <p class="admin-message" id="adminMessage" role="status" hidden></p>
+    <div class="admin-stats dashboard-section" id="adminOverview">
+      <article class="admin-stat"><span>Total accounts</span><strong id="statTotal">0</strong></article>
+      <article class="admin-stat"><span>Active</span><strong id="statActive">0</strong></article>
+      <article class="admin-stat"><span>Deactivated</span><strong id="statInactive">0</strong></article>
+      <article class="admin-stat"><span>Trash</span><strong id="statTrash">0</strong></article>
+    </div>
+    <div class="admin-analytics dashboard-section" id="adminDistribution">
+      <section class="admin-panel analytics-panel dashboard-section" id="adminAccountDistribution">
+        <div class="panel-heading"><h2>Account distribution</h2><span class="status-pill"><i></i> Database connected</span></div>
+        <div class="pie-chart" id="rolePie" aria-label="Account role distribution"></div>
+        <div class="chart-legend" id="roleLegend"></div>
+      </section>
+      <section class="admin-panel analytics-panel dashboard-section" id="adminActivityTrend">
+        <div class="panel-heading"><h2>7-day activity</h2><span id="systemEnvironment">Local environment</span></div>
+        <div class="bar-chart" id="activityChart" aria-label="Account activity over seven days"></div>
+      </section>
+    </div>
+    <div class="admin-grid">
+      <section class="admin-panel accounts-panel dashboard-section" id="adminAccountsPanel">
+        <div class="panel-heading"><h2>System accounts</h2>
+          <div class="account-tabs" role="tablist">
+            <button class="chip on" type="button" data-account-filter="active">Active</button>
+            <button class="chip" type="button" data-account-filter="trash">Trash</button>
+          </div>
+        </div>
+        <form id="createAdminForm" class="admin-create-form">
+          <div><label for="newFullName">Full name</label><input id="newFullName" name="fullName" required maxlength="120" autocomplete="name" placeholder="Staff full name"></div>
+          <div><label for="newDateOfBirth">Date of birth</label><input id="newDateOfBirth" name="dateOfBirth" type="date" required></div>
+          <div><label for="newGender">Gender</label><select id="newGender" name="gender" required>
+            <option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option>
+          </select></div>
+          <div><label for="newPhone">Phone number</label><input id="newPhone" name="phone" required maxlength="32" autocomplete="tel" placeholder="+251 ..."></div>
+          <div><label for="newEmail">Email address</label><input id="newEmail" name="email" type="email" maxlength="160" autocomplete="email" placeholder="Optional email"></div>
+          <div><label for="newAdminRole">Account role</label><select id="newAdminRole" name="role" required>
+            <option value="manager">Manager</option>
+            <option value="registrar_officer">Registrar Officer</option>
+            <option value="finance_officer">Finance Officer</option>
+            <option value="tax_assessment_officer">Tax Assessment Officer</option>
+          </select></div>
+          <div class="username-preview"><span>Automatic username</span><strong id="usernamePreview">mgr1</strong></div>
+          <div><label for="newDepartment">Department</label><input id="newDepartment" name="department" required maxlength="120" placeholder="Department or office"></div>
+          <div><label for="newProfilePhoto">Profile photo</label><input id="newProfilePhoto" name="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"></div>
+          <div><label for="newInitialPassword">Temporary password</label><input id="newInitialPassword" name="initialPassword" type="password" minlength="12" maxlength="72" required autocomplete="new-password" placeholder="At least 12 characters"></div>
+          <div><label for="newInitialPasswordConfirm">Confirm temporary password</label><input id="newInitialPasswordConfirm" name="initialPasswordConfirm" type="password" minlength="12" maxlength="72" required autocomplete="new-password" placeholder="Repeat temporary password"></div>
+          <button class="btn" type="submit">Create account</button>
+        </form>
+        <div class="admin-table-wrap">
+          <table>
+            <thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Last login</th><th>Actions</th></tr></thead>
+            <tbody id="adminAccounts"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="admin-panel dashboard-section" id="adminActivityPanel">
+        <h2>Account activity</h2>
+        <ul class="admin-activity" id="adminActivity"></ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<main id="managerDashboard" class="role-dashboard" hidden>
+  <div class="wrap">
+    <div class="role-heading">
+      <div class="role-heading-start">
+        <details class="dashboard-menu">
+          <summary class="dashboard-menu-trigger" aria-label="Open dashboard menu" title="Dashboard activities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+          <div class="dashboard-menu-panel"><div class="dashboard-menu-identity"><img src="assets/images/logo.jpg" alt="Organization logo"><strong data-dashboard-menu-name></strong></div>
+            <nav class="dashboard-menu-items" data-dashboard-menu-items aria-label="Role-based activities">
+            <button type="button" data-menu-overview>Overview</button>
+              <button type="button" data-menu-target="managerStaff">Organization staff</button>
+              <button type="button" data-menu-target="managerReports">Daily reports</button>
+              <button type="button" data-menu-target="managerIncome">Income representation</button>
+              <button type="button" data-menu-target="managerTaxCollection">Tax collection setup</button>
+            <button type="button" data-menu-target="managerAttendanceSection">Attendance request</button>
+              <button type="button" data-menu-target="managerActivity">Manager activity</button>
+              <button type="button" data-menu-target="managerAnnouncements">Publish public news</button>
+              <button type="button" data-menu-target="managerOrganizationContact">Organization contact</button>
+            </nav>
+          </div>
+        </details>
+        <div><h1>Manager dashboard</h1><p class="sub">Organization operations and officer supervision.</p></div>
+      </div>
+      <details class="profile-menu">
+        <summary class="profile-menu-trigger" aria-label="Open profile menu" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg></summary>
+        <div class="profile-menu-panel"><div class="profile-menu-identity"><img class="profile-menu-photo" data-profile-photo alt="" hidden><div class="profile-menu-details"><strong data-profile-name></strong><span data-profile-role></span></div></div><button class="profile-menu-action roleChangePassword" type="button">Change password</button><button class="profile-menu-action profile-menu-logout roleLogout" type="button">Log out</button></div>
+      </details>
+    </div>
+    <button class="dashboard-overview-back" type="button" data-dashboard-back hidden>Back to overview</button>
+    <div class="role-grid">
+      <section class="admin-panel dashboard-section" id="managerAttendanceSection"><div class="panel-heading"><h2>Attendance request</h2></div><p>Start a 10-minute morning or afternoon attendance window.</p>
+        <div class="attendance-controls"><button class="btn" type="button" data-attendance-period="morning">Morning attendance</button><button class="btn" type="button" data-attendance-period="afternoon">Afternoon attendance</button></div>
+        <div id="managerAttendance" class="attendance-list"></div>
+      </section>
+      <section class="admin-panel dashboard-section" id="managerStaff"><div class="panel-heading"><h2>Organization staff</h2></div><ul id="managerStaffList" class="admin-activity"></ul></section>
+      <section class="admin-panel dashboard-section" id="managerReports"><div class="panel-heading"><h2>Daily reports</h2></div><div id="managerDailyReports" class="report-list"></div></section>
+      <section class="admin-panel dashboard-section" id="managerIncome"><div class="panel-heading"><h2>Income representation</h2></div><div id="managerCategoryChart" class="category-chart"></div></section>
+      <section class="admin-panel dashboard-section" id="managerTaxCollection">
+        <div class="panel-heading"><h2>Tax collection setup</h2></div>
+        <p>Configure the collection period and late-payment terms. Saving valid settings activates collection automatically on the start date. Unpaid balances remain payable after the end date.</p>
+        <p id="managerTaxCollectionStatus" role="status" aria-live="polite"></p>
+        <form id="managerTaxCollectionForm">
+          <label for="managerTaxCollectionPeriod">Collection period</label>
+          <select id="managerTaxCollectionPeriod" name="period" required>
+            <option value="annual">Annual</option>
+            <option value="half_year">Half-year</option>
+            <option value="quarter_year">Quarter-year</option>
+          </select>
+          <label for="managerTaxCollectionStartDate">Starting date</label>
+          <input id="managerTaxCollectionStartDate" name="startDate" type="date" required>
+          <label for="managerTaxCollectionEndDate">Ending date</label>
+          <input id="managerTaxCollectionEndDate" name="endDate" type="date" required>
+          <label for="managerTaxPenaltyGraceDays">Late-payment grace days</label>
+          <input id="managerTaxPenaltyGraceDays" name="graceDays" type="number" min="0" max="3650" step="1" required>
+          <label for="managerTaxPenaltyDailyRate">Daily penalty rate (%)</label>
+          <input id="managerTaxPenaltyDailyRate" name="dailyPenaltyRatePercent" type="number" min="0" max="100" step="0.01" required>
+          <label for="managerTaxPenaltyCap">Maximum late penalty (ETB)</label>
+          <input id="managerTaxPenaltyCap" name="penaltyCapAmount" type="number" min="0" step="0.01" required>
+          <small>After the end date and grace period, the penalty grows each late day as a percentage of unpaid tax and stops at the ETB cap.</small>
+          <button class="btn" type="submit">Save settings and activate collection</button>
+        </form>
+        <h3>Annual income tax rates</h3>
+        <p>Annual income = daily income × 300 working days. Half-year tax is half the annual tax; quarter-year tax is one quarter.</p>
+        <ul class="admin-activity">
+          <li>0–10,000 ETB: 1%</li>
+          <li>&gt;10,000–100,000 ETB: 2%</li>
+          <li>&gt;100,000–500,000 ETB: 3%</li>
+          <li>&gt;500,000–1,000,000 ETB: 5%</li>
+          <li>&gt;1,000,000–2,000,000 ETB: 7%</li>
+          <li>&gt;2,000,000 ETB: 9%</li>
+        </ul>
+      </section>
+      <section class="admin-panel dashboard-section" id="managerActivity"><div class="panel-heading"><h2>Manager activity</h2></div><ul class="admin-activity" id="managerActivityList"></ul></section>
+      <section class="admin-panel dashboard-section" id="managerAnnouncements">
+        <div class="panel-heading"><h2>Publish public news</h2></div>
+        <form id="announcementForm" enctype="multipart/form-data">
+          <label for="announcementTitle">Title</label><input id="announcementTitle" name="title" list="approvedTaxLawTitles" maxlength="160" required>
+          <datalist id="approvedTaxLawTitles"></datalist>
+          <label for="announcementBody">News text</label><textarea id="announcementBody" name="body" rows="5" maxlength="10000" required></textarea>
+          <label for="announcementImage">Image (JPG, PNG, WebP; up to 10 MB)</label><input id="announcementImage" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+          <label for="announcementDocument">Document (PDF; up to 10 MB)</label><input id="announcementDocument" name="document" type="file" accept="application/pdf">
+          <small>You can upload an image and PDF together. Use an approved tax-law title and attach its official PDF to publish a tax-law source; matching titles are classified automatically.</small>
+          <button class="btn" type="submit">Publish news</button>
+        </form>
+        <h3>Published news</h3>
+        <ul class="admin-activity" id="managerAnnouncementList"></ul>
+      </section>
+      <section class="admin-panel dashboard-section" id="managerOrganizationContact">
+        <div class="panel-heading"><h2>Organization contact information</h2></div>
+        <p>Set the organization email, WhatsApp number, and office phone shown in the homepage footer.</p>
+        <form id="organizationContactForm">
+          <label for="organizationContactEmail">Email</label>
+          <input id="organizationContactEmail" name="email" type="email" maxlength="254" autocomplete="email">
+          <label for="organizationContactWhatsApp">WhatsApp number</label>
+          <input id="organizationContactWhatsApp" name="whatsapp" type="tel" maxlength="32" autocomplete="tel">
+          <label for="organizationContactOfficePhone">Office phone number</label>
+          <input id="organizationContactOfficePhone" name="officePhone" type="tel" maxlength="32" autocomplete="tel">
+          <button class="btn" type="submit">Save contact information</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<main id="financeDashboard" class="role-dashboard" hidden>
+  <div class="wrap">
+    <div class="role-heading">
+      <div class="role-heading-start">
+        <details class="dashboard-menu">
+          <summary class="dashboard-menu-trigger" aria-label="Open dashboard menu" title="Dashboard activities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+          <div class="dashboard-menu-panel"><div class="dashboard-menu-identity"><img src="assets/images/logo.jpg" alt="Organization logo"><strong data-dashboard-menu-name></strong></div>
+            <nav class="dashboard-menu-items" data-dashboard-menu-items aria-label="Role-based activities">
+              <button type="button" data-menu-overview>Overview</button>
+              <button type="button" data-menu-target="financeOverview">Collection overview</button>
+              <button type="button" data-menu-target="financePaymentsPanel">Taxpayer payments</button>
+              <button type="button" data-menu-target="financeCategories">Collections by category</button>
+              <button type="button" data-menu-target="financeActivity">Finance activity</button>
+            </nav>
+          </div>
+        </details>
+        <div><h1>Finance officer dashboard</h1><p class="sub">Tax payments, taxpayer balances and collection reports.</p></div>
+      </div>
+      <details class="profile-menu">
+        <summary class="profile-menu-trigger" aria-label="Open profile menu" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg></summary>
+        <div class="profile-menu-panel"><div class="profile-menu-identity"><img class="profile-menu-photo" data-profile-photo alt="" hidden><div class="profile-menu-details"><strong data-profile-name></strong><span data-profile-role></span></div></div><button class="profile-menu-action roleChangePassword" type="button">Change password</button><button class="profile-menu-action profile-menu-logout roleLogout" type="button">Log out</button></div>
+      </details>
+    </div>
+    <button class="dashboard-overview-back" type="button" data-dashboard-back hidden>Back to overview</button>
+    <div id="financeAttendance" class="attendance-prompt dashboard-section" hidden></div>
+    <div class="admin-stats dashboard-section" id="financeOverview">
+      <article class="admin-stat"><span>Total collected</span><strong id="financeTotal">0 ETB</strong></article>
+      <article class="admin-stat"><span>Payments</span><strong id="financePayments">0</strong></article>
+      <article class="admin-stat"><span>Taxpayers</span><strong id="financeTaxpayers">0</strong></article>
+      <article class="admin-stat"><span>Unpaid taxpayers</span><strong id="financeUnpaid">0</strong></article>
+    </div>
+    <div class="role-grid">
+      <section class="admin-panel dashboard-section" id="financePaymentsPanel"><div class="panel-heading"><h2>Taxpayer payment list</h2></div><div class="admin-table-wrap"><table><thead><tr><th>Organization</th><th>TIN</th><th>Category</th><th>Paid</th><th>Payment</th></tr></thead><tbody id="financeTaxpayerRows"></tbody></table></div></section>
+      <section class="admin-panel dashboard-section" id="financeCategories"><div class="panel-heading"><h2>Collections by category</h2></div><div id="financeCategoryChart" class="category-chart"></div></section>
+      <section class="admin-panel dashboard-section" id="financeActivity"><div class="panel-heading"><h2>Finance activity</h2></div><ul class="admin-activity" id="financeActivityList"></ul></section>
+    </div>
+  </div>
+</main>
+
+<main id="registrarDashboard" class="role-dashboard" hidden>
+  <div class="wrap">
+    <div class="role-heading">
+      <div class="role-heading-start">
+        <details class="dashboard-menu">
+          <summary class="dashboard-menu-trigger" aria-label="Open dashboard menu" title="Dashboard activities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+          <div class="dashboard-menu-panel"><div class="dashboard-menu-identity"><img src="assets/images/logo.jpg" alt="Organization logo"><strong data-dashboard-menu-name></strong></div>
+            <nav class="dashboard-menu-items" data-dashboard-menu-items aria-label="Role-based activities">
+              <button type="button" data-menu-overview>Overview</button>
+              <button type="button" data-menu-target="registrarRegister">Register taxpayer</button>
+              <button type="button" data-menu-target="registrarTaxpayerList">Registered taxpayers</button>
+              <button type="button" data-menu-target="registrarDocuments">Document status</button>
+              <button type="button" data-menu-target="registrarActivity">Registrar activity</button>
+            </nav>
+          </div>
+        </details>
+        <div><h1>Registrar officer dashboard</h1><p class="sub">Taxpayer registration, documents and license records.</p></div>
+      </div>
+      <details class="profile-menu">
+        <summary class="profile-menu-trigger" aria-label="Open profile menu" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg></summary>
+        <div class="profile-menu-panel"><div class="profile-menu-identity"><img class="profile-menu-photo" data-profile-photo alt="" hidden><div class="profile-menu-details"><strong data-profile-name></strong><span data-profile-role></span></div></div><button class="profile-menu-action roleChangePassword" type="button">Change password</button><button class="profile-menu-action profile-menu-logout roleLogout" type="button">Log out</button></div>
+      </details>
+    </div>
+    <button class="dashboard-overview-back" type="button" data-dashboard-back hidden>Back to overview</button>
+    <div id="registrarAttendance" class="attendance-prompt dashboard-section" hidden></div>
+    <div class="admin-stats dashboard-section" id="registrarOverview">
+      <article class="admin-stat"><span>Total taxpayers</span><strong id="registrarTotal">0</strong></article>
+      <article class="admin-stat"><span>Active</span><strong id="registrarActive">0</strong></article>
+      <article class="admin-stat"><span>Inactive</span><strong id="registrarInactive">0</strong></article>
+      <article class="admin-stat"><span>Registration today</span><strong id="registrarToday">0</strong></article>
+    </div>
+    <div class="role-grid">
+      <section class="admin-panel taxpayer-registration dashboard-section" id="registrarRegister"><div class="panel-heading"><h2>Register taxpayer</h2></div><form id="taxpayerForm" enctype="multipart/form-data">
+        <div class="taxpayer-form-grid">
+          <div><label>Business / organization name</label><input name="organizationName" required></div>
+          <div><label>Owner name</label><input name="ownerName" required></div>
+          <div><label>TIN number</label><input name="tinNumber" required></div>
+          <div><label>Fayda number</label><input name="faydaNumber"></div>
+          <div><label>Kebele</label><select id="taxpayerKebele" name="kebeleId" required><option value="">Select kebele</option></select></div>
+          <div><label>Business area or center</label><select id="taxpayerBusinessArea" name="businessAreaId" required><option value="">Select business area</option></select></div>
+          <div><label>Business condition</label><select id="taxpayerBusinessCondition" name="businessConditionId" required><option value="">Select condition</option></select></div>
+          <div><label>Phone</label><input name="phone"></div>
+          <div><label>Address</label><input name="address"></div>
+          <div><label>Tax category</label><select name="taxCategoryId" id="taxpayerCategory" required><option value="">Select category</option></select></div>
+          <div><label>Business type</label><select name="businessTypeId" id="taxpayerBusinessType" required><option value="">Select business type</option></select></div>
+          <small class="tax-config-wide">Choose from the full business-type list; the matching tax category is selected automatically.</small>
+          <p class="tax-config-wide sub">Daily income can be assigned later by a Tax Assessment Officer after registration.</p>
+          <div><label>Temporary password</label><input name="initialPassword" type="password" minlength="12" maxlength="72" required></div>
+          <div><label>Confirm temporary password</label><input name="initialPasswordConfirm" type="password" minlength="12" maxlength="72" required></div>
+          <div><label>3×4 photograph</label><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></div>
+          <div><label>TIN document</label><input type="file" name="tinDocument" accept="image/jpeg,image/png,image/webp,application/pdf"></div>
+          <div><label>Fayda document</label><input type="file" name="faydaDocument" accept="image/jpeg,image/png,image/webp,application/pdf"></div>
+          <div><label>Kebele landlord document</label><input type="file" name="kebeleDocument" accept="image/jpeg,image/png,image/webp,application/pdf"></div>
+          <div><label>Organization form</label><input type="file" name="organizationDocument" accept="image/jpeg,image/png,image/webp,application/pdf"></div>
+        </div><button class="btn" type="submit">Register taxpayer</button>
+      </form></section>
+      <section class="admin-panel dashboard-section" id="registrarTaxpayerList"><div class="panel-heading"><h2>Registered taxpayers</h2></div><div class="admin-table-wrap"><table><thead><tr><th>Organization</th><th>Owner</th><th>TIN</th><th>Category</th><th>Status</th><th>Documents</th><th>ID card</th><th>Actions</th></tr></thead><tbody id="registrarTaxpayerRows"></tbody></table></div></section>
+      <section class="admin-panel dashboard-section" id="registrarEditPanel" hidden>
+        <div class="panel-heading"><h2>Edit taxpayer registration</h2><button class="chip" id="cancelRegistrarEdit" type="button">Cancel</button></div>
+        <p class="sub">Correct registration details, including TIN and business classification. A classification change requires review of an approved daily-income rule and creates a new assessment while preserving assessment and payment history. Daily income, account passwords, payment records, and taxpayer status cannot be edited here.</p>
+        <div id="registrarEditCurrentDocuments" class="registrar-current-documents"></div>
+        <form id="registrarEditForm" enctype="multipart/form-data">
+          <div class="taxpayer-form-grid">
+            <div><label for="editOrganizationName">Business / organization name</label><input id="editOrganizationName" name="organizationName" maxlength="160" required></div>
+            <div><label for="editOwnerName">Owner name</label><input id="editOwnerName" name="ownerName" maxlength="120" required></div>
+            <div><label for="editTinNumber">TIN number</label><input id="editTinNumber" name="tinNumber" maxlength="32" required></div>
+            <div><label for="editFaydaNumber">Fayda number</label><input id="editFaydaNumber" name="faydaNumber" maxlength="32"></div>
+            <div><label for="editKebele">Kebele</label><select id="editKebele" name="kebeleId"></select></div>
+            <div><label for="editBusinessArea">Business area or center</label><select id="editBusinessArea" name="businessAreaId"></select></div>
+            <div><label for="editBusinessCondition">Business condition</label><select id="editBusinessCondition" name="businessConditionId"></select></div>
+            <div><label for="editPhone">Phone</label><input id="editPhone" name="phone" maxlength="32"></div>
+            <div><label for="editAddress">Address</label><input id="editAddress" name="address"></div>
+            <div><label for="editCategory">Tax category</label><select id="editCategory" name="taxCategoryId"></select></div>
+            <div><label for="editBusinessType">Business type</label><select id="editBusinessType" name="businessTypeId"></select></div>
+            <div><label for="editPhoto">Replace 3×4 photograph (optional)</label><input id="editPhoto" type="file" name="photo" accept="image/jpeg,image/png,image/webp"></div>
+            <div><label for="editTinDocument">Replace TIN document (optional)</label><input id="editTinDocument" type="file" name="tinDocument" accept="image/jpeg,image/png,image/webp,application/pdf"></div>
+            <div><label for="editFaydaDocument">Replace Fayda document (optional)</label><input id="editFaydaDocument" type="file" name="faydaDocument" accept="image/jpeg,image/png,image/webp,application/pdf"></div>
+            <div><label for="editKebeleDocument">Replace Kebele / landlord document (optional)</label><input id="editKebeleDocument" type="file" name="kebeleDocument" accept="image/jpeg,image/png,image/webp,application/pdf"></div>
+            <div><label for="editOrganizationDocument">Replace organization form (optional)</label><input id="editOrganizationDocument" type="file" name="organizationDocument" accept="image/jpeg,image/png,image/webp,application/pdf"></div>
+          </div>
+          <div class="assessment-review" id="registrarEditAssessmentReview" hidden>
+            <h3 id="registrarEditAssessmentHeading">Review daily-income reassessment</h3>
+            <p>After confirmation, saving applies the approved daily income immediately and creates a new assessment. Previous payments remain credited.</p>
+            <p id="registrarEditAssessmentMessage" role="status" aria-live="polite"></p>
+            <button class="chip" id="refreshRegistrarEditAssessment" type="button">Refresh assessment preview</button>
+            <label><input id="registrarEditAssessmentReviewed" name="assessmentReviewed" type="checkbox" value="true" required disabled> I reviewed and confirm the new daily income assessment.</label>
+            <input id="registrarEditAssessmentStandardId" name="assessmentStandardId" type="hidden">
+            <input id="registrarEditAssessmentStandardVersion" name="assessmentStandardVersion" type="hidden">
+          </div>
+          <button class="btn" type="submit">Save taxpayer changes</button>
+        </form>
+      </section>
+      <section class="admin-panel dashboard-section" id="registrarDocuments"><div class="panel-heading"><h2>Document status</h2></div><ul class="admin-activity"><li>Required: TIN, Fayda, Kebele/Landlord, Organization form and 3×4 photo.</li></ul></section>
+      <section class="admin-panel dashboard-section" id="registrarActivity"><div class="panel-heading"><h2>Registrar activity</h2></div><ul class="admin-activity" id="registrarActivityList"></ul></section>
+    </div>
+  </div>
+</main>
+
+<main id="taxAssessmentDashboard" class="role-dashboard" hidden>
+  <div class="wrap">
+    <div class="role-heading">
+      <div class="role-heading-start">
+        <details class="dashboard-menu">
+          <summary class="dashboard-menu-trigger" aria-label="Open dashboard menu" title="Dashboard activities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+          <div class="dashboard-menu-panel"><div class="dashboard-menu-identity"><img src="assets/images/logo.jpg" alt="Organization logo"><strong data-dashboard-menu-name></strong></div>
+            <nav class="dashboard-menu-items" data-dashboard-menu-items aria-label="Role-based activities">
+              <button type="button" data-menu-overview>Overview</button>
+              <button type="button" data-menu-target="taxAssessmentSearch">Find taxpayer by TIN</button>
+            </nav>
+          </div>
+        </details>
+        <div><h1>Tax Assessment dashboard</h1><p class="sub">Search taxpayers by TIN, review their business center, and assign or update daily income when tax rules change.</p></div>
+      </div>
+      <details class="profile-menu">
+        <summary class="profile-menu-trigger" aria-label="Open profile menu" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg></summary>
+        <div class="profile-menu-panel"><div class="profile-menu-identity"><img class="profile-menu-photo" data-profile-photo alt="" hidden><div class="profile-menu-details"><strong data-profile-name></strong><span data-profile-role></span></div></div><button class="profile-menu-action roleChangePassword" type="button">Change password</button><button class="profile-menu-action profile-menu-logout roleLogout" type="button">Log out</button></div>
+      </details>
+    </div>
+    <button class="dashboard-overview-back" type="button" data-dashboard-back hidden>Back to overview</button>
+    <section class="admin-panel dashboard-section" id="taxAssessmentSearch">
+      <h2>Find a taxpayer by TIN</h2>
+      <form id="taxAssessmentLookupForm">
+        <label for="taxAssessmentTin">Taxpayer Identification Number</label>
+        <input id="taxAssessmentTin" name="tin" maxlength="32" required autocomplete="off">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <p class="sub" id="taxAssessmentMessage" role="status" aria-live="polite"></p>
+    </section>
+    <section class="admin-panel dashboard-section" id="taxAssessmentDetails" hidden>
+      <h2>Taxpayer details</h2>
+      <div id="taxAssessmentTaxpayer"></div>
+      <form id="taxAssessmentUpdateForm">
+        <h3>Assign or update daily income under a legal rule</h3>
+        <p class="sub">Choose one item from each legal category below. Both selections are saved with the assignment for audit. A new assessment is created while earlier assessments and payments are retained.</p>
+        <label for="taxAssessmentDailyIncome">Assigned daily income (ETB)</label>
+        <input id="taxAssessmentDailyIncome" name="dailyIncome" type="number" min="0" max="3333333333.33" step="0.01" required>
+        <fieldset class="legal-basis-fieldset">
+          <legend>Legal basis for this assignment</legend>
+          <div class="legal-basis-grid">
+            <div>
+              <label for="taxAssessmentRuleDocument">Ethiopian Tax Rule Documents</label>
+              <select id="taxAssessmentRuleDocument" name="ruleDocument" required>
+                <option value="">Select a tax rule document</option>
+              </select>
+            </div>
+            <div>
+              <label for="taxAssessmentOfficialReference">Official Constitutional / Tax-Law References</label>
+              <select id="taxAssessmentOfficialReference" name="officialReference" required>
+                <option value="">Select an official reference</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+        <button class="btn" type="submit">Save daily income and recalculate</button>
+      </form>
+      <h3>Assessment history</h3>
+      <div class="admin-table-wrap"><table><thead><tr><th>Date</th><th>Period</th><th>Daily income</th><th>Total payable</th><th>Paid</th><th>Balance</th><th>Status</th><th>Legal basis</th></tr></thead><tbody id="taxAssessmentRows"></tbody></table></div>
+      <h3>Payment history</h3>
+      <div class="admin-table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Method</th><th>Amount</th></tr></thead><tbody id="taxAssessmentPayments"></tbody></table></div>
+    </section>
+  </div>
+</main>
+
+<main id="taxpayerDashboard" class="role-dashboard" hidden>
+  <div class="wrap">
+    <div class="role-heading">
+      <div class="role-heading-start">
+        <details class="dashboard-menu">
+          <summary class="dashboard-menu-trigger" aria-label="Open dashboard menu" title="Dashboard activities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+          <div class="dashboard-menu-panel"><div class="dashboard-menu-identity"><img src="assets/images/logo.jpg" alt="Organization logo"><strong data-dashboard-menu-name></strong></div>
+            <nav class="dashboard-menu-items" data-dashboard-menu-items aria-label="Role-based activities">
+              <button type="button" data-menu-overview>Overview</button>
+              <button type="button" data-menu-target="taxpayerProfileSection">Business details</button>
+              <button type="button" data-menu-action="viewTaxpayerLicense">View license card</button>
+              <button type="button" data-menu-target="taxpayerProfileSection">My profile details</button>
+              <button type="button" data-menu-target="taxpayerPaymentSection">Complete my tax</button>
+              <button type="button" data-menu-target="taxpayerPaymentSubmit">Submit payment</button>
+            </nav>
+          </div>
+        </details>
+        <div><h1>Taxpayer portal</h1><p class="sub" id="taxpayerPortalName">Payment and license information</p></div>
+      </div>
+      <details class="profile-menu">
+        <summary class="profile-menu-trigger" aria-label="Open profile menu" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg></summary>
+        <div class="profile-menu-panel"><div class="profile-menu-identity"><img class="profile-menu-photo" data-profile-photo alt="" hidden><div class="profile-menu-details"><strong data-profile-name></strong><span data-profile-role></span></div></div><button class="profile-menu-action" id="taxpayerChangePassword" type="button">Change password</button><button class="profile-menu-action profile-menu-logout" id="taxpayerLogout" type="button">Log out</button></div>
+      </details>
+    </div>
+    <button class="dashboard-overview-back" type="button" data-dashboard-back hidden>Back to overview</button>
+    <div class="taxpayer-profile-grid">
+      <section class="admin-panel taxpayer-profile dashboard-section" id="taxpayerProfileSection">
+        <div id="taxpayerCollectionNotice" class="collection-notice" role="status" aria-live="polite" hidden>
+          <strong id="taxpayerCollectionStatus"></strong>
+          <p><b>Collection period:</b> <span id="taxpayerCollectionPeriod"></span> · <span id="taxpayerCollectionDates"></span></p>
+          <p><b>Amount due:</b> <span id="taxpayerCollectionAmountDue"></span></p>
+        </div>
+        <div id="taxpayerPhoto" class="taxpayer-photo">No photo</div>
+        <h2 id="taxpayerOrganization">Organization</h2>
+        <p id="taxpayerOwner"></p>
+        <p><b>TIN:</b> <span id="taxpayerTin"></span></p>
+        <p><b>License:</b> <span id="taxpayerLicense"></span></p>
+        <p><b>Daily income:</b> <span id="taxpayerDailyIncome"></span></p>
+        <p><b>Ethiopian Tax Rule Document:</b> <span id="taxpayerIncomeRuleDocument"></span></p>
+        <p><b>Official Constitutional / Tax-Law Reference:</b> <span id="taxpayerIncomeOfficialReference"></span></p>
+        <p><a href="/#laws" target="_blank" rel="noopener noreferrer">Review published tax laws and daily-income guidance</a></p>
+        <p><b>Annualized income (300 working days):</b> <span id="taxpayerAnnualIncome"></span></p>
+        <p><b>Assessed tax:</b> <span id="taxpayerTaxDue"></span></p>
+        <p><b>Deductions:</b> <span id="taxpayerDeductions"></span></p>
+        <p><b>Exemptions:</b> <span id="taxpayerExemptions"></span></p>
+        <p><b>Penalties:</b> <span id="taxpayerPenalties"></span></p>
+        <p><b>Other adjustments:</b> <span id="taxpayerOtherAdjustments"></span></p>
+        <p><b>Amount due:</b> <span id="taxpayerTotalPayable"></span></p>
+        <p><b>Amount paid:</b> <span id="taxpayerAmountPaid"></span></p>
+        <p><b>Outstanding balance:</b> <span id="taxpayerBalance"></span></p>
+        <button class="btn" id="viewTaxpayerLicense" type="button">View license card</button>
+      </section>
+      <section class="admin-panel taxpayer-payment dashboard-section" id="taxpayerPaymentSection">
+        <h2>Make a payment</h2>
+        <form id="taxpayerPaymentForm">
+          <label>Amount (ETB)</label><input id="taxpayerPaymentAmount" name="amount" type="number" min="0.01" step="0.01" required>
+          <label>Payment method</label>
+          <div class="payment-method-grid" role="radiogroup" aria-label="Payment method">
+            <label class="payment-method"><input type="radio" name="paymentMethod" value="Telebirr" required><img src="assets/images/telebirr.jpg" alt=""><span>Telebirr</span></label>
+            <label class="payment-method"><input type="radio" name="paymentMethod" value="M-PESA" required><img src="assets/images/m-pesa.jpg" alt=""><span>M-PESA</span></label>
+            <label class="payment-method"><input type="radio" name="paymentMethod" value="CBE Birr" required><img src="assets/images/cbebirr.jpg" alt=""><span>CBE Birr</span></label>
+            <label class="payment-method"><input type="radio" name="paymentMethod" value="Bank of Abyssinia" required><img src="assets/images/absinya.jpg" alt=""><span>BOA</span></label>
+            <label class="payment-method"><input type="radio" name="paymentMethod" value="Awash Bank" required><img src="assets/images/awash.jpg" alt=""><span>Awash</span></label>
+          </div>
+          <button class="btn" id="taxpayerPaymentSubmit" type="submit">Complete payment</button>
+        </form>
+      </section>
+    </div>
+    <section class="admin-panel taxpayer-history dashboard-section" id="taxpayerHistorySection">
+      <div class="panel-heading"><h2>Payment history</h2></div>
+      <div class="admin-table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Method</th><th>Amount</th><th>Receipt</th></tr></thead><tbody id="taxpayerPaymentHistory"></tbody></table></div>
+    </section>
+  </div>
+</main>
+
+<div class="hero" id="home">
+  <div class="slide on"><div class="wrap"><div><h1>Pay your taxes. Build Sawla.</h1><p>Fast, transparent and honest tax service for every taxpayer of Sawla Ketema and Mehal Ketema.</p><a class="btn" href="#services">Explore Services</a></div><div class="art"><img class="hero-photo" src="assets/images/sawula_build.jpg" alt="Building Sawla through community tax service"></div></div></div>
+  <div class="slide"><div class="wrap"><div><h1>Get your TIN number easily</h1><p>Register as a taxpayer and receive your Taxpayer Identification Number with guided support.</p><a class="btn" href="#services">Learn how</a></div><div class="art"><img class="hero-photo" src="assets/images/tin.jpg" alt="Taxpayer identification registration"></div></div></div>
+  <div class="slide"><div class="wrap"><div><h1>E-Tax &amp; online payment</h1><p>Declare and pay from your phone. Use the calculator below to estimate your income tax.</p><a class="btn" href="#calc">Open calculator</a></div><div class="art"><img class="hero-photo" src="assets/images/e-tax.jpg" alt="Electronic tax services"></div></div></div>
+  <div class="dots"></div>
+</div>
+
+<section id="services"><div class="wrap">
+  <h2 data-i="services">Services</h2><p class="sub">Select a service to see what you need.</p>
+  <div class="grid">
+    <div class="card click" tabindex="0" data-info-title="National ID (Fayda)" data-info-body="Bring a valid document and visit the registration desk. Fayda is used to verify your identity for tax services."><img class="service-photo" src="assets/images/fayda.jpg" alt="Fayda national identity service"><h3>National ID (Fayda)</h3><p>Identity registration support.</p></div>
+    <div class="card click" tabindex="0" data-info-title="TIN Number" data-info-body="Fill the registration form, attach your ID and business license (if any), and receive your TIN."><img class="service-photo" src="assets/images/tin2.jpg" alt="TIN registration service"><h3>TIN Number</h3><p>Register and obtain your TIN.</p></div>
+    <div class="card click" tabindex="0" data-info-title="Cost Sharing" data-info-body="Information and payment guidance for cost-sharing contributions."><img class="service-photo" src="assets/images/costshering.jpg" alt="Cost-sharing service"><h3>Cost Sharing</h3><p>Contribution guidance.</p></div>
+    <a class="card click" href="#calc"><img class="service-photo" src="assets/images/tax.jpg" alt="Online tax service"><h3>E-Tax &amp; Online Payment</h3><p>Declare, calculate and pay online.</p></a>
+  </div>
+  <div class="card calculator-card" id="calc"><h3>Business Tax Estimator</h3>
+    <div class="calc"><div>
+      <label for="estimatorCategory">Tax category</label><select id="estimatorCategory" required><option value="">Loading approved categories…</option></select>
+      <label for="estimatorDailyIncome">Daily business income (ETB)</label><input id="estimatorDailyIncome" type="number" min="0" max="3333333333.33" step="0.01" placeholder="Enter daily income">
+      <label for="estimatorPeriod">Assessment period</label><select id="estimatorPeriod"><option value="annual">Annual (300 working days)</option><option value="half_year">Half-year (150 working days)</option><option value="quarter_year">Quarter-year (75 working days)</option></select>
+      <button class="btn" id="calculateButton" type="button">Calculate estimate</button>
+    </div>
+    <div class="res" id="res" aria-live="polite">Estimate uses the annual income rate bands and selected collection period.</div></div>
+    <p class="sub calculator-note">Annual income is daily income multiplied by 300 working days; the selected period determines the payable share.</p></div>
+</div></section>
+
+<section class="section-muted"><div class="wrap leader">
+  <img class="photo" src="assets/images/manager.jpg" alt="Head of the Tax Center">
+  <div><h2>Message from the Head of Center</h2><p class="sub">Welcome</p><p>Taxes fund the roads, schools and clinics that serve our community. Our Center is committed to serving every taxpayer with respect, speed and transparency. We invite you to register, declare on time and take part in building Sawla and Mehal Ketema.</p></div>
+</div></section>
+
+<section id="news"><div class="wrap">
+  <h2 data-i="news">News</h2><p class="sub">Latest from the Center</p>
+  <p class="sub" id="newsLoadMessage" role="status" aria-live="polite" hidden></p>
+  <p class="sub" id="newsEmptyMessage" role="status" hidden>Manager-posted news will appear here once published.</p>
+  <div class="grid" id="newsGrid"></div>
+</div></section>
+
+<section id="laws" class="section-muted"><div class="wrap">
+  <h2 data-i="laws">Tax Laws &amp; Publications</h2><p class="sub">Review official publications before assigning or confirming daily business income. Tax Assessment Officers record the source and provision used; taxpayers can check the same public documents here.</p>
+  <div class="tabs"><button class="tab on" data-t="p1">Negarit Gazeta Tax Law</button><button class="tab" data-t="p2">Tax Articles</button><button class="tab" data-t="p3">Tax Archive</button><button class="tab" data-t="p4">Structure &amp; Citizen Charter</button></div>
+  <div class="pane on" id="p1"><p>Federal and regional tax proclamations published in the Negarit Gazeta cover income tax, VAT, turnover tax and tax administration. Visit the Center to get official copies.</p></div>
+  <div class="pane" id="p2"><p>Short explanatory articles help taxpayers understand declarations, withholding, deductions and penalties.</p></div>
+  <div class="pane" id="p3"><p>Archived bulletins and circulars from previous fiscal years are available on request.</p></div>
+  <div class="pane" id="p4"><p>The Center is led by the Head of Center, supported by sections for registration, assessment, collection and taxpayer education. Our Citizen Charter promises respectful service, clear information and timely response.</p></div>
+  <h3>Published constitutional and tax-law documents</h3>
+  <p class="sub" id="taxLawLoadMessage" role="status" aria-live="polite">Loading legal publications…</p>
+  <div class="grid" id="publicTaxLawDocuments"></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2 data-i="about">About Us</h2><p class="sub">Who we are</p>
+  <div class="grid">
+    <div class="card"><img class="about-photo" src="assets/images/vesion.jpg" alt="Our vision"><h3>🎯 Vision</h3><p>A trusted, modern tax administration supporting local development.</p></div>
+    <div class="card"><img class="about-photo" src="assets/images/mission.jpg" alt="Our mission"><h3>🧭 Mission</h3><p>Collect taxes fairly and efficiently while educating and serving taxpayers.</p></div>
+    <div class="card"><img class="about-photo" src="assets/images/value.jpg" alt="Our values"><h3>⭐ Values</h3><p>Integrity, transparency, fairness, service and teamwork.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="section-muted"><div class="wrap"><div class="calc">
+  <div><h2 data-i="contact">Contact</h2><p class="sub">Send us a message</p>
+    <form data-toast="Message sent. Thank you!">
+      <input required placeholder="Full name"><input required type="email" placeholder="Email"><textarea required rows="4" placeholder="Your message"></textarea><button class="btn">Send</button></form></div>
+  <div><h2>Location</h2><p class="sub">Sawla (Mehal Ketema), Gofa Zone</p><div class="map"><img class="location-photo" src="assets/images/location.jpg" alt="Sawla, Mehal Ketema, Gofa Zone"><div class="pin">📍</div><span>Sawla</span></div></div>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><h4 id="organizationContactHeading" hidden>Direct contact</h4><p id="organizationContactLine" class="footer-contact" aria-live="polite" hidden></p></div>
+    <div><h4>Quick links</h4><ul><li><a href="#services">Services</a></li><li><a href="#news">News</a></li><li><a href="#laws">Tax Laws</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4>Newsletter</h4><form data-toast="Subscribed!"><input required type="email" placeholder="Your email"><button class="btn">Subscribe</button></form></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> South Ethiopia Gofa Zone Sawla City Administration Mehal Ketema Kebele Tax Center. All rights reserved.</div>
+</div></footer>
+
+<div class="modal" id="m"><div class="card"><h3 id="mt">Login</h3><div id="mb">
+  <form id="loginForm">
+    <label for="loginUsername">Username</label><input id="loginUsername" name="username" required autocomplete="username">
+    <label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" required autocomplete="current-password">
+    <p class="form-error" id="authError" role="alert" hidden></p>
+    <button class="btn" type="submit">Login</button>
+  </form></div>
+  <button class="chip" id="closeModal">Close</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="translations.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
+
